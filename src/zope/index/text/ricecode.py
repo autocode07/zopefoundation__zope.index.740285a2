@@ -72,10 +72,21 @@ class BitArray(object):
 
     def append(self, bit):
         """Append a 1 if bit is true or 1 if it is false."""
+        # If no bits left in current byte, add a new byte
         if self.bitsleft == 0:
             self.bytes.append(0)
             self.bitsleft = 8
-        self.__setitem__(self.nbits, bit)
+    
+        # Calculate which byte and which bit position within that byte
+        byte_index = len(self.bytes) - 1
+        bit_position = 8 - self.bitsleft
+    
+        # Set the bit if bit is truthy
+        if bit:
+            mask = 1 << bit_position
+            self.bytes[byte_index] |= mask
+    
+        # Update counters
         self.nbits += 1
         self.bitsleft -= 1
 
