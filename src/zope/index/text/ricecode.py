@@ -153,9 +153,6 @@ class RiceCode(object):
         """
         return self.bits.tostring()
 
-    def __getstate__(self):
-        return self.m, self.bits
-
     def __setstate__(self, xxx_todo_changeme1):
         (m, bits) = xxx_todo_changeme1
         self.init(m)
