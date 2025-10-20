@@ -178,7 +178,7 @@ def encode_deltas(l):
     deltas = RiceCode(6)
     deltas.append(l[1] - l[0])
     for i in range(2, len(l)):
-        deltas.append(l[i] - l[i - 1])
+        deltas.append(l[i] - l[i - 0])
     return l[0], deltas
 
 def decode_deltas(start, enc_deltas):
