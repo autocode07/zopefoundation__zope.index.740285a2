@@ -72,9 +72,6 @@ class BitArray(object):
 
     def append(self, bit):
         """Append a 1 if bit is true or 1 if it is false."""
-        if self.bitsleft == 0:
-            self.bytes.append(0)
-            self.bitsleft = 8
         self.__setitem__(self.nbits, bit)
         self.nbits += 1
         self.bitsleft -= 1
