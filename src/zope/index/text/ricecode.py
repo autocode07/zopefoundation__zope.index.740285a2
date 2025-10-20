@@ -125,6 +125,7 @@ class RiceCode(object):
         self.len += 1
 
     def __len__(self):
+        """TODO: Implement this function"""
         return self.len
 
     def tolist(self):
